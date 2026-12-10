@@ -1,0 +1,27 @@
+{
+  "name": "mai",
+  "owner": {
+    "name": "alexandretads"
+  },
+  "metadata": {
+    "description": "Empresas de agentes Mai para o Claude Code: MaiDev (produto novo), MaiEngMan (manutenção) e a Diretoria (CTO + PMO).",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "mai-diretoria",
+      "source": "./plugins/mai-diretoria",
+      "description": "Diretoria das empresas Mai: CTO (parecer final, arquitetura, segurança, custo) e escritório de projetos (Head do PMO + 2 PMOs) que quebra pedidos em cartões com dono e par e monta ondas paralelas."
+    },
+    {
+      "name": "maidev",
+      "source": "./plugins/maidev",
+      "description": "MaiDev: time que constrói produtos novos e funções grandes — PO, 3 analistas, tech lead, 2 UI/UX, 4 devs backend, 3 devs frontend e 2 QAs, cada um com o modelo de IA mais barato que dá conta da função."
+    },
+    {
+      "name": "maiengman",
+      "source": "./plugins/maiengman",
+      "description": "MaiEngMan: engenharia de manutenção do que já está no ar — PO, 2 engenheiros de app, 2 revisores de código (dinheiro/segurança e spec/testes), 2 QAs leigos e suporte ao cliente."
+    }
+  ]
+}

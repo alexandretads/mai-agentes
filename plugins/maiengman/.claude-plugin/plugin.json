@@ -1,0 +1,9 @@
+{
+  "name": "maiengman",
+  "version": "1.0.0",
+  "description": "MaiEngMan: engenharia de manutenção do que já está no ar — PO, 2 engenheiros de app, 2 revisores de código (dinheiro/segurança e spec/testes), 2 QAs leigos e suporte ao cliente.",
+  "author": {
+    "name": "alexandretads"
+  },
+  "license": "MIT"
+}

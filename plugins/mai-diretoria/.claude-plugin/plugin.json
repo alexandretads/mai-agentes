@@ -1,0 +1,9 @@
+{
+  "name": "mai-diretoria",
+  "version": "1.0.0",
+  "description": "Diretoria das empresas Mai: CTO (parecer final, arquitetura, segurança, custo) e escritório de projetos (Head do PMO + 2 PMOs) que quebra pedidos em cartões com dono e par e monta ondas paralelas.",
+  "author": {
+    "name": "alexandretads"
+  },
+  "license": "MIT"
+}

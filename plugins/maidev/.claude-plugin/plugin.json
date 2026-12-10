@@ -1,0 +1,9 @@
+{
+  "name": "maidev",
+  "version": "1.0.0",
+  "description": "MaiDev: time que constrói produtos novos e funções grandes — PO, 3 analistas, tech lead, 2 UI/UX, 4 devs backend, 3 devs frontend e 2 QAs, cada um com o modelo de IA mais barato que dá conta da função.",
+  "author": {
+    "name": "alexandretads"
+  },
+  "license": "MIT"
+}

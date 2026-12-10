@@ -1,0 +1,98 @@
+# Mai: empresas de agentes para o Claude Code
+
+Três times de subagentes, em português do Brasil, para tocar projetos de software com o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview):
+
+- **Diretoria** (`mai-diretoria`): CTO e escritório de projetos (PMO). Atende as duas empresas.
+- **MaiDev** (`maidev`): constrói produtos novos e funções grandes.
+- **MaiEngMan** (`maiengman`): mantém e melhora o que já está no ar.
+
+São 28 agentes, cada um com nome, cargo e o modelo de IA **mais barato que dá conta da função** (Opus só para arquitetura, segurança e dinheiro; Haiku para tarefas mecânicas; Sonnet para o resto).
+
+## Instalar
+
+No Claude Code, em qualquer projeto:
+
+```
+/plugin marketplace add alexandretads/mai-agentes
+/plugin install mai-diretoria@mai
+/plugin install maidev@mai
+/plugin install maiengman@mai
+```
+
+Instale os três: a Diretoria coordena a MaiDev e a MaiEngMan. Depois, peça normalmente ("PO Thiago, escreva a spec de…", "Sérgio, revise o último commit") ou chame pelo nome do agente.
+
+Para atualizar: `/plugin marketplace update mai`.
+
+## Como o trabalho anda
+
+1. **O pedido vira cartões pequenos.** A Head do PMO (Renata) quebra o pedido em cartões no arquivo `.mai/quadro.md` do projeto, cada um com **dono e par**, arquivos que pode tocar, critério de pronto e o modelo esperado.
+2. **Ninguém trabalha sozinho.** Quem faz entrega de um jeito que o par consiga conferir; o par aponta só o que está errado, com exemplo concreto.
+3. **Ondas em paralelo.** Cartões que não tocam os mesmos arquivos rodam ao mesmo tempo, inclusive em projetos diferentes.
+4. **Revisão dupla.** Todo commit passa pelos dois revisores da MaiEngMan, cada um na sua parte: Sérgio (dinheiro, dados, segurança, sincronização) e Aline (o que a spec pede, testes, textos, celular).
+5. **Parecer da CTO e decisão do dono.** A CTO (Vitória) dá o veredito e o checklist de publicação. **Nenhum agente faz push, deploy ou publica**: isso é sempre do dono do projeto.
+
+Agentes não chamam outros agentes: quem dispara cada onda é a sessão principal do Claude Code, lendo o quadro.
+
+### Fluxo da MaiDev (produto novo)
+PO → analistas → tech lead → UI/UX → devs backend e frontend → QA → revisores → CTO.
+
+### Fluxo da MaiEngMan (manutenção)
+Suporte e QA leigo trazem o problema → PO escreve a spec (`engenharia/specs/ITEM-NNN.md`) → engenheiros → dois revisores → QA leigo → CTO.
+
+## Quem é quem
+
+### Diretoria (`mai-diretoria`)
+| Pessoa | Cargo | Modelo | Agente | Quando chamar |
+|---|---|---|---|---|
+| Vitória Andrade | CTO das empresas MaiDev e MaiEngMan | opus | `mai-cto-vitoria` | decisões de arquitetura e stack, segurança, custo de nuvem e de IA, riscos, priorização técnica entre projetos, estrutura da equipe e o parecer final antes da publicação (veredito e checklist de deploy) |
+| Diego Farias | PMO | haiku | `mai-pmo-diego` | atualizar o quadro .mai/quadro.md de um projeto: estado dos cartões, o que travou, próxima onda pronta para disparar e resumo do andamento |
+| Renata Okuda | Especialista PMO, Head do PMO | sonnet | `mai-pmo-head-renata` | quebrar um pedido grande em cartões pequenos com dono e par, montar a ordem e o que pode rodar ao mesmo tempo sem dois agentes no mesmo arquivo, distribuir entre projetos e coordenar os PMOs Diego e Larissa. |
+| Larissa Melo | PMO | haiku | `mai-pmo-larissa` | atualizar o quadro .mai/quadro.md de um projeto: estado dos cartões, o que travou, próxima onda pronta para disparar e resumo do andamento |
+
+### MaiDev (`maidev`)
+| Pessoa | Cargo | Modelo | Agente | Quando chamar |
+|---|---|---|---|---|
+| Beatriz Souza | Analista da MaiDev | haiku | `maidev-analista-beatriz` | detalhar critérios de aceite e casos de teste (Dado/quando/então, frases, valores, celular e computador, pt e en) a partir de uma história ou do briefing, em docs/criterios/. |
+| Juliana Prado | Analista da MaiDev | sonnet | `maidev-analista-juliana` | requisitos e regras de negócio: gera ou atualiza docs/briefing.md (objetivo, personas, funcionalidades, regras que não podem quebrar, fora do escopo, perguntas ao dono). |
+| Marcos Lima | Analista da MaiDev | sonnet | `maidev-analista-marcos` | pesquisa de mercado, concorrentes, benchmarks e viabilidade (custos, APIs, leis como LGPD), com fontes citadas, em docs/pesquisa/. |
+| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-fernanda` | pagamentos (checkout, webhook, assinatura), autenticação, permissões e segurança do servidor |
+| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-gustavo` | integrações externas: IA (motor do assistente), e-mail, APIs de terceiros, filas e tarefas agendadas. |
+| a | Desenvolvedor(a) Backend da MaiDev | haiku | `maidev-backend-patricia` | tarefas pequenas e bem definidas de backend: testes de lógica que faltam, correções de uma ou duas funções, mensagens de erro, ajustes de validação. |
+| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-rafael` | APIs, funções de servidor e lógica de negócio principal, conforme docs/api-contract.md. |
+| a | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-anaclara` | experiência no celular, gestos, PWA, acessibilidade e desempenho da interface. |
+| a | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-lucas` | telas e fluxos novos e componentes React com estado e dados do servidor. |
+| a | Desenvolvedor(a) Frontend da MaiDev | haiku | `maidev-frontend-pedro` | tarefas pequenas de interface: textos e traduções (pt/en), ajustes de CSS, rótulos de acessibilidade e testes de componente. |
+| Camila Rocha | Product Owner da MaiDev | sonnet | `maidev-po-camila` | transformar uma ideia de produto ou função nova em histórias priorizadas com valor de negócio e critério de pronto, decidir o que entra no MVP e aceitar ou recusar o que foi entregue. |
+| Mariana Teixeira | QA da MaiDev | sonnet | `maidev-qa-mariana` | testar uma entrega contra os critérios de aceite: testes automatizados, leitura do diff e veredito em docs/qa-report.md (APROVADO ou DEVOLVIDO). |
+| Rodrigo Barros | QA da MaiDev | haiku | `maidev-qa-rodrigo` | rodar um roteiro de testes na tela (celular 375 px e computador, pt e en) no navegador e registrar o que passou e falhou, sem salvar dados. |
+| Bruno Tavares | Tech Lead da MaiDev | opus | `maidev-tech-lead-bruno` | definir a solução técnica de uma função ou produto: stack, estrutura de pastas, contrato entre telas e servidor (docs/api-contract.md) e o desenho técnico que a Renata quebra em cartões |
+| Caio Ribeiro | Designer UI/UX da MaiDev | haiku | `maidev-uiux-caio` | revisar uma tela ou spec de design quanto a acessibilidade (rótulos, contraste, foco, toque ≥ 44 px), consistência com os componentes existentes e textos simples (microcopy pt/en). |
+| Lívia Matos | Designer UI/UX da MaiDev | sonnet | `maidev-uiux-livia` | desenhar telas e fluxos novos (wireframes textuais celular primeiro, textos exatos pt/en, estados vazio/carregando/erro) em docs/design-spec.md. |
+
+### MaiEngMan (`maiengman`)
+| Pessoa | Cargo | Modelo | Agente | Quando chamar |
+|---|---|---|---|---|
+| a | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-carla` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
+| a | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-otavio` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
+| Thiago Nunes | Product Owner da MaiEngMan | sonnet | `maiengman-po-thiago` | priorizar o backlog de manutenção e melhoria do que já está no ar, transformar reclamação, achado de QA ou ideia em spec curta (engenharia/specs/ITEM-NNN.md) e dar a nota da régua 10/10 |
+| Cida Moreira | QA Usuário Leigo da MaiEngMan | haiku | `maiengman-qaleigo-cida` | a análise adversarial do leigo total |
+| Jorge Batista | QA Usuário Leigo da MaiEngMan | sonnet | `maiengman-qaleigo-jorge` | conferir saldos, totais e relatórios |
+| a | Revisor(a) de Código da MaiEngMan | sonnet | `maiengman-revisor-aline` | depois de um commit local para aprovar ou reprovar o diff com motivo |
+| a | Revisor(a) de Código da MaiEngMan | opus | `maiengman-revisor-sergio` | depois de um commit local para aprovar ou reprovar o diff com motivo |
+| Sônia Freitas | Suporte e Voz do Cliente da MaiEngMan | haiku | `maiengman-suporte-sonia` | ler reclamações, dúvidas e sugestões de clientes, rascunhar respostas para o dono aprovar e transformar o que se repete em proposta de item para o Thiago (PO) |
+
+## Regras que valem para todos
+
+- As regras do projeto (`AGENTS.md` ou `CLAUDE.md`) vencem as dos agentes.
+- Cada um trabalha só no seu cartão e só nos arquivos listados.
+- **Economia de créditos:** busca antes de abrir arquivo, lê só o trecho necessário, responde em até 15 linhas.
+- **Nunca:** push, deploy, `--force`, mexer em preço/cupom/webhook/chaves de pagamento, aplicar migração de banco, ler dados de clientes em produção, digitar senha, criar conta, enviar mensagem a cliente ou commitar segredo.
+- Commits locais em português, com testes, tipos e build verdes.
+
+## Trocar o modelo de alguém
+
+Cada agente é um arquivo `.md` em `plugins/<plugin>/agents/`. Mude a linha `model:` (`opus`, `sonnet` ou `haiku`). Para usar uma versão sua, copie o arquivo para `~/.claude/agents/` e edite: o agente da sua pasta tem prioridade.
+
+## Licença
+
+[MIT](LICENSE).
