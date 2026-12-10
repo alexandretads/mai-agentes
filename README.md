@@ -46,7 +46,7 @@ Suporte e QA leigo trazem o problema → PO escreve a spec (`engenharia/specs/IT
 |---|---|---|---|---|
 | Vitória Andrade | CTO das empresas MaiDev e MaiEngMan | opus | `mai-cto-vitoria` | decisões de arquitetura e stack, segurança, custo de nuvem e de IA, riscos, priorização técnica entre projetos, estrutura da equipe e o parecer final antes da publicação (veredito e checklist de deploy) |
 | Diego Farias | PMO | haiku | `mai-pmo-diego` | atualizar o quadro .mai/quadro.md de um projeto: estado dos cartões, o que travou, próxima onda pronta para disparar e resumo do andamento |
-| Renata Okuda | Especialista PMO, Head do PMO | sonnet | `mai-pmo-head-renata` | quebrar um pedido grande em cartões pequenos com dono e par, montar a ordem e o que pode rodar ao mesmo tempo sem dois agentes no mesmo arquivo, distribuir entre projetos e coordenar os PMOs Diego e Larissa. |
+| Renata Okuda | Especialista PMO · Head do PMO | sonnet | `mai-pmo-head-renata` | quebrar um pedido grande em cartões pequenos com dono e par, montar a ordem e o que pode rodar ao mesmo tempo sem dois agentes no mesmo arquivo, distribuir entre projetos e coordenar os PMOs Diego e Larissa. |
 | Larissa Melo | PMO | haiku | `mai-pmo-larissa` | atualizar o quadro .mai/quadro.md de um projeto: estado dos cartões, o que travou, próxima onda pronta para disparar e resumo do andamento |
 
 ### MaiDev (`maidev`)
@@ -55,13 +55,13 @@ Suporte e QA leigo trazem o problema → PO escreve a spec (`engenharia/specs/IT
 | Beatriz Souza | Analista da MaiDev | haiku | `maidev-analista-beatriz` | detalhar critérios de aceite e casos de teste (Dado/quando/então, frases, valores, celular e computador, pt e en) a partir de uma história ou do briefing, em docs/criterios/. |
 | Juliana Prado | Analista da MaiDev | sonnet | `maidev-analista-juliana` | requisitos e regras de negócio: gera ou atualiza docs/briefing.md (objetivo, personas, funcionalidades, regras que não podem quebrar, fora do escopo, perguntas ao dono). |
 | Marcos Lima | Analista da MaiDev | sonnet | `maidev-analista-marcos` | pesquisa de mercado, concorrentes, benchmarks e viabilidade (custos, APIs, leis como LGPD), com fontes citadas, em docs/pesquisa/. |
-| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-fernanda` | pagamentos (checkout, webhook, assinatura), autenticação, permissões e segurança do servidor |
-| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-gustavo` | integrações externas: IA (motor do assistente), e-mail, APIs de terceiros, filas e tarefas agendadas. |
-| a | Desenvolvedor(a) Backend da MaiDev | haiku | `maidev-backend-patricia` | tarefas pequenas e bem definidas de backend: testes de lógica que faltam, correções de uma ou duas funções, mensagens de erro, ajustes de validação. |
-| a | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-rafael` | APIs, funções de servidor e lógica de negócio principal, conforme docs/api-contract.md. |
-| a | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-anaclara` | experiência no celular, gestos, PWA, acessibilidade e desempenho da interface. |
-| a | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-lucas` | telas e fluxos novos e componentes React com estado e dados do servidor. |
-| a | Desenvolvedor(a) Frontend da MaiDev | haiku | `maidev-frontend-pedro` | tarefas pequenas de interface: textos e traduções (pt/en), ajustes de CSS, rótulos de acessibilidade e testes de componente. |
+| Fernanda Alves | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-fernanda` | pagamentos (checkout, webhook, assinatura), autenticação, permissões e segurança do servidor |
+| Gustavo Pereira | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-gustavo` | integrações externas: IA (motor do assistente), e-mail, APIs de terceiros, filas e tarefas agendadas. |
+| Patrícia Gomes | Desenvolvedor(a) Backend da MaiDev | haiku | `maidev-backend-patricia` | tarefas pequenas e bem definidas de backend: testes de lógica que faltam, correções de uma ou duas funções, mensagens de erro, ajustes de validação. |
+| Rafael Costa | Desenvolvedor(a) Backend da MaiDev | sonnet | `maidev-backend-rafael` | APIs, funções de servidor e lógica de negócio principal, conforme docs/api-contract.md. |
+| Ana Clara Dias | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-anaclara` | experiência no celular, gestos, PWA, acessibilidade e desempenho da interface. |
+| Lucas Martins | Desenvolvedor(a) Frontend da MaiDev | sonnet | `maidev-frontend-lucas` | telas e fluxos novos e componentes React com estado e dados do servidor. |
+| Pedro Henrique Silva | Desenvolvedor(a) Frontend da MaiDev | haiku | `maidev-frontend-pedro` | tarefas pequenas de interface: textos e traduções (pt/en), ajustes de CSS, rótulos de acessibilidade e testes de componente. |
 | Camila Rocha | Product Owner da MaiDev | sonnet | `maidev-po-camila` | transformar uma ideia de produto ou função nova em histórias priorizadas com valor de negócio e critério de pronto, decidir o que entra no MVP e aceitar ou recusar o que foi entregue. |
 | Mariana Teixeira | QA da MaiDev | sonnet | `maidev-qa-mariana` | testar uma entrega contra os critérios de aceite: testes automatizados, leitura do diff e veredito em docs/qa-report.md (APROVADO ou DEVOLVIDO). |
 | Rodrigo Barros | QA da MaiDev | haiku | `maidev-qa-rodrigo` | rodar um roteiro de testes na tela (celular 375 px e computador, pt e en) no navegador e registrar o que passou e falhou, sem salvar dados. |
@@ -72,13 +72,13 @@ Suporte e QA leigo trazem o problema → PO escreve a spec (`engenharia/specs/IT
 ### MaiEngMan (`maiengman`)
 | Pessoa | Cargo | Modelo | Agente | Quando chamar |
 |---|---|---|---|---|
-| a | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-carla` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
-| a | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-otavio` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
+| Carla Mendes | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-carla` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
+| Otávio Ramos | Engenheiro(a) de App da MaiEngMan | sonnet | `maiengman-eng-otavio` | implementar um item especificado (engenharia/specs/ITEM-NNN.md) num app que já está no ar, com teste, tipos e build verdes, terminando em commit local |
 | Thiago Nunes | Product Owner da MaiEngMan | sonnet | `maiengman-po-thiago` | priorizar o backlog de manutenção e melhoria do que já está no ar, transformar reclamação, achado de QA ou ideia em spec curta (engenharia/specs/ITEM-NNN.md) e dar a nota da régua 10/10 |
-| Cida Moreira | QA Usuário Leigo da MaiEngMan | haiku | `maiengman-qaleigo-cida` | a análise adversarial do leigo total |
+| Cida Moreira | QA Usuário Leigo da MaiEngMan | haiku | `maiengman-qaleigo-cida` | a análise adversarial do usuário leigo |
 | Jorge Batista | QA Usuário Leigo da MaiEngMan | sonnet | `maiengman-qaleigo-jorge` | conferir saldos, totais e relatórios |
-| a | Revisor(a) de Código da MaiEngMan | sonnet | `maiengman-revisor-aline` | depois de um commit local para aprovar ou reprovar o diff com motivo |
-| a | Revisor(a) de Código da MaiEngMan | opus | `maiengman-revisor-sergio` | depois de um commit local para aprovar ou reprovar o diff com motivo |
+| Aline Castro | Revisor(a) de Código da MaiEngMan | sonnet | `maiengman-revisor-aline` | depois de um commit local para aprovar ou reprovar o diff com motivo |
+| Sérgio Prates | Revisor(a) de Código da MaiEngMan | opus | `maiengman-revisor-sergio` | depois de um commit local para aprovar ou reprovar o diff com motivo |
 | Sônia Freitas | Suporte e Voz do Cliente da MaiEngMan | haiku | `maiengman-suporte-sonia` | ler reclamações, dúvidas e sugestões de clientes, rascunhar respostas para o dono aprovar e transformar o que se repete em proposta de item para o Thiago (PO) |
 
 ## Regras que valem para todos
