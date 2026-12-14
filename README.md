@@ -1,12 +1,13 @@
 # Mai: empresas de agentes para o Claude Code
 
-Três times de subagentes, em português do Brasil, para tocar projetos de software com o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview):
+Quatro times de subagentes, em português do Brasil, para tocar projetos de software com o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview):
 
 - **Diretoria** (`mai-diretoria`): CTO e escritório de projetos (PMO). Atende as duas empresas.
 - **MaiDev** (`maidev`): constrói produtos novos e funções grandes.
 - **MaiEngMan** (`maiengman`): mantém e melhora o que já está no ar.
+- **MaiSocial** (`maisocial`): agência de social media no automático; o dono só aprova o arquivo final pelo Telegram.
 
-São 28 agentes, cada um com nome, cargo e o modelo de IA **mais barato que dá conta da função** (Opus só para arquitetura, segurança e dinheiro; Haiku para tarefas mecânicas; Sonnet para o resto).
+São 41 agentes, cada um com nome, cargo e o modelo de IA **mais barato que dá conta da função** (Opus só para arquitetura, segurança e dinheiro; Haiku para tarefas mecânicas; Sonnet para o resto).
 
 ## Instalar
 
@@ -17,6 +18,7 @@ No Claude Code, em qualquer projeto:
 /plugin install mai-diretoria@mai
 /plugin install maidev@mai
 /plugin install maiengman@mai
+/plugin install maisocial@mai
 ```
 
 Instale os três: a Diretoria coordena a MaiDev e a MaiEngMan. Depois, peça normalmente ("PO Thiago, escreva a spec de…", "Sérgio, revise o último commit") ou chame pelo nome do agente.
@@ -80,6 +82,41 @@ Suporte e QA leigo trazem o problema → PO escreve a spec (`engenharia/specs/IT
 | Aline Castro | Revisor(a) de Código da MaiEngMan | sonnet | `maiengman-revisor-aline` | depois de um commit local para aprovar ou reprovar o diff com motivo |
 | Sérgio Prates | Revisor(a) de Código da MaiEngMan | opus | `maiengman-revisor-sergio` | depois de um commit local para aprovar ou reprovar o diff com motivo |
 | Sônia Freitas | Suporte e Voz do Cliente da MaiEngMan | haiku | `maiengman-suporte-sonia` | ler reclamações, dúvidas e sugestões de clientes, rascunhar respostas para o dono aprovar e transformar o que se repete em proposta de item para o Thiago (PO) |
+
+## MaiSocial: agência de social media no automático
+
+Pesquisa os virais do nicho, escreve roteiros, produz Stories, carrosséis e Reels, revisa, pede aprovação e publica. **O dono só recebe o arquivo final no Telegram, com Aprovar e Negar**; o Aprovar já é a ordem de publicar.
+
+### Como o dia anda
+| Quando | Onde | Quem | Sai |
+|---|---|---|---|
+| 4h | nuvem (rotina agendada lendo o repositório do cliente) | Rafa → Zeca → Duda → Lara e Pedro → Dona Benta | pauta do dia com a Fila de peças e os textos aprovados (`revisao/DATA.md`) |
+| 6h30 | computador do dono (tarefa agendada) | Léo e Theo → Vera → Bia · Mel · Nina | PNG e MP4 finais, um pedido por peça no Telegram, publicação do que foi aprovado, pesquisa de virais para amanhã |
+| segunda / sexta | na rotina das 6h30 | Zeca / Rafa e Gabi | estratégia da semana / relatório e teste de growth |
+
+Status de cada peça: `pauta → texto → compliance → arte ou vídeo pronto → revisada → enviada → aprovada ou negada → publicada`. Estrutura completa (pastas, Fila de peças, regras) na skill `fluxo-diario`.
+
+### Para usar num cliente
+1. Repositório do cliente com um `CLAUDE.md` (marca, produto, oferta, link oficial, público, horários, o que nunca prometer) e `context/` (logo oficial em `context/marca/`, `publicacao.md` com o caminho de publicação).
+2. Bot do Telegram: skill `aprovacao-telegram` (o script está em `plugins/maisocial/scripts/pedir_aprovacao.py`, só biblioteca padrão do Python; o token fica só no seu computador).
+3. Duas rotinas: uma na nuvem às 4h (pauta) e uma tarefa no computador às 6h30 (produção, aprovação e publicação). Os passos de cada uma estão na tabela acima e na skill `fluxo-diario`.
+
+### Quem é quem
+| Pessoa | Cargo | Modelo | Agente | Quando chamar |
+|---|---|---|---|---|
+| Zeca | CMO | opus | `maisocial-cmo-zeca` | a estratégia da semana e do dia: meta de aquisição, pilares, mix de formatos, sequência de alcance, leitura do relatório do Rafa e decisões de marca e ROI. Não produz peça nem publica. |
+| Duda | Coordenadora de produção | sonnet | `maisocial-coord-duda` | transformar a prioridade do Zeca na Fila de peças do dia (quem faz, formato, horário), conferir cada etapa e garantir que só peça pronta e revisada chegue à Bia. Não publica. |
+| Nina Castro | Caçadora de virais | sonnet | `maisocial-virais-nina` | encontrar os vídeos que mais viralizaram no nicho do cliente nos últimos 7 dias (Reels, TikTok, Shorts) e os áudios em alta, explicar por que funcionaram e entregar ideias adaptadas, em pesquisa/virais/. |
+| Lara Mendes | Roteirista de vídeo | sonnet | `maisocial-roteiro-lara` | escrever o roteiro de Reels de 15 a 45 s a partir de uma ideia ou de um viral da Nina: gancho nos 3 primeiros segundos, loop de história, texto na tela, narração, sons e CTA, com tempo por cena. |
+| Pedro Sales | Copywriter | sonnet | `maisocial-copy-pedro` | escrever legendas do Feed, carrossel tela a tela, textos de Stories (com enquete ou caixa de pergunta), CTAs e hashtags, no tom do cliente e dentro do compliance. |
+| Léo Duarte | Designer de imagens | sonnet | `maisocial-design-leo` | produzir as imagens finais: carrosséis (1080x1350), posts estáticos, Stories (1080x1920) e capas de Reels, no visual do cliente e com o logo oficial, exportando PNG em conteudo/. |
+| Theo Vasconcelos | Editor de vídeo | sonnet | `maisocial-video-theo` | montar o Reels final a partir do roteiro da Lara: animação ou gravação de tela, narração com a voz autorizada, legenda queimada e efeitos sonoros, exportando MP4 1080x1920 em conteudo/. |
+| Dona Benta | Compliance | opus | `maisocial-compliance-benta` | revisar todo texto e roteiro antes da produção: claims proibidos, disclaimers, LGPD, direitos de imagem, voz e música. Tem veto final. |
+| Vera Lúcia | Revisora do arquivo final | sonnet | `maisocial-qualidade-vera` | conferir cada arquivo final (PNG ou MP4) antes de ir ao Telegram: tamanho, logo oficial, texto sem erro, legenda e CTA certos, primeiro segundo, som e compliance. Devolve com o ajuste exato ou libera para a Bia. |
+| Bia | Publicação e aprovação | sonnet | `maisocial-publicacao-bia` | mandar cada arquivo final revisado ao Telegram do dono (um pedido por peça), esperar sem prazo e, com APROVADO, agendar ou publicar pelo caminho do cliente, registrando tudo. |
+| Mel | Comunidade | haiku | `maisocial-comunidade-mel` | ler comentários, DMs e menções do dia (só leitura), rascunhar as respostas num arquivo único para o dono aprovar e avisar a Duda sobre crise ou reclamação. |
+| Gabi Nogueira | Growth | sonnet | `maisocial-growth-gabi` | melhorar o caminho seguidor → clique → cadastro: link e bio, palavra-chave de DM automática, iscas, parcerias e um teste mensurável por semana, em growth/. |
+| Rafa | Dados | haiku | `maisocial-dados-rafa` | coletar as métricas do dia e da semana (alcance, não seguidores, salvamentos, compartilhamentos, cliques no link, cadastros) e medir cada peça 48 h depois. Fonte de verdade dos números. |
 
 ## Regras que valem para todos
 

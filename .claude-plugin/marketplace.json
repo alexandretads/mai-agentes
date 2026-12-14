@@ -4,8 +4,8 @@
     "name": "alexandretads"
   },
   "metadata": {
-    "description": "Empresas de agentes Mai para o Claude Code: MaiDev (produto novo), MaiEngMan (manutenção) e a Diretoria (CTO + PMO).",
-    "version": "1.0.0"
+    "description": "Empresas de agentes Mai para o Claude Code: MaiDev (produto novo), MaiEngMan (manutenção), MaiSocial (agência de social media no automático) e a Diretoria (CTO + PMO).",
+    "version": "1.1.0"
   },
   "plugins": [
     {
@@ -22,6 +22,11 @@
       "name": "maiengman",
       "source": "./plugins/maiengman",
       "description": "MaiEngMan: engenharia de manutenção do que já está no ar — PO, 2 engenheiros de app, 2 revisores de código (dinheiro/segurança e spec/testes), 2 QAs leigos e suporte ao cliente."
+    },
+    {
+      "name": "maisocial",
+      "source": "./plugins/maisocial",
+      "description": "MaiSocial: agência de social media no automático — estratégia, caça de virais do nicho, roteiro, texto, imagens, Reels, compliance, revisão do arquivo final, aprovação só pelo Telegram, publicação, comunidade, growth e dados."
     }
   ]
 }
