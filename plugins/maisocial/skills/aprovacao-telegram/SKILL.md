@@ -37,4 +37,6 @@ Reels: some "Áudio em alta sugerido: nome — artista — link — por que comb
 3. Crie `~/.claude/telegram-approval/config.json` com `{"token": "SEU_TOKEN", "chat_id": SEU_CHAT_ID}`. O chat_id aparece em `https://api.telegram.org/botSEU_TOKEN/getUpdates`, campo `chat.id` (abra você mesmo; o token nunca vai para o chat do Claude nem para o Git).
 4. Copie `scripts/pedir_aprovacao.py` deste plugin para `~/.claude/telegram-approval/` e teste: `python -I ~/.claude/telegram-approval/pedir_aprovacao.py --teste`.
 
+**Um bot por leitor:** se o mesmo bot já atende outro programa que lê as respostas do Telegram (ex.: um hook que aprova permissões do Claude Code), crie outro bot para a agência ou faça os dois usarem o mesmo leitor; dois leitores no mesmo bot roubam os toques um do outro e o pedido fica esperando para sempre.
+
 Só toques do `chat_id` do dono contam. Nenhum agente lê, mostra ou copia o token.
