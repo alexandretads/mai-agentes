@@ -1,13 +1,14 @@
 # Mai: empresas de agentes para o Claude Code
 
-Quatro times de subagentes, em português do Brasil, para tocar projetos de software com o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview):
+Cinco times de subagentes, em português do Brasil, para tocar projetos de software com o [Claude Code](https://docs.claude.com/en/docs/claude-code/overview):
 
 - **Diretoria** (`mai-diretoria`): CTO e escritório de projetos (PMO). Atende as duas empresas.
 - **MaiDev** (`maidev`): constrói produtos novos e funções grandes.
 - **MaiEngMan** (`maiengman`): mantém e melhora o que já está no ar.
 - **MaiSocial** (`maisocial`): agência de social media no automático; o dono só aprova o arquivo final pelo Telegram.
+- **MaiLeads** (`maileads`): agência de tráfego pago e marketing digital; monta campanhas em rascunho e o dono liga a verba.
 
-São 41 agentes, cada um com nome, cargo e o modelo de IA **mais barato que dá conta da função** (Opus só para arquitetura, segurança e dinheiro; Haiku para tarefas mecânicas; Sonnet para o resto).
+São 54 agentes, cada um com nome, cargo e o modelo de IA **mais barato que dá conta da função** (Opus só para arquitetura, segurança e dinheiro; Haiku para tarefas mecânicas; Sonnet para o resto).
 
 ## Instalar
 
@@ -19,6 +20,7 @@ No Claude Code, em qualquer projeto:
 /plugin install maidev@mai
 /plugin install maiengman@mai
 /plugin install maisocial@mai
+/plugin install maileads@mai
 ```
 
 Instale os três: a Diretoria coordena a MaiDev e a MaiEngMan. Depois, peça normalmente ("PO Thiago, escreva a spec de…", "Sérgio, revise o último commit") ou chame pelo nome do agente.
@@ -122,6 +124,40 @@ Status de cada peça: `pauta → texto → compliance → arte ou vídeo pronto 
 | **Rafa** · Dados · `maisocial-dados-rafa` | haiku | Zeca | `relatorio-semanal` | MCP do Instagram só leitura (`get_account_insights`, `get_media_insights`); Supermetrics ou Windsor.ai (opcionais) | métricas do dia, peça a peça (48 h) e relatório de sexta |
 
 Modelos: **opus** onde o erro custa caro (estratégia e compliance), **haiku** no que é coleta e triagem, **sonnet** no resto. Para trocar, mude a linha `model:` do agente.
+
+## MaiLeads: agência de tráfego pago e marketing digital
+
+Planeja, cria, revisa e monta campanhas de Meta Ads e Google Ads **em rascunho ou pausadas**, mede todo dia e escreve o relatório para o cliente. **Ativar campanha, mudar verba ou impulsionar post é sempre do dono.** O orgânico continua com a MaiSocial; a Carol faz a ponte entre as duas.
+
+### Como o trabalho anda
+Briefing (Rita) → plano de mídia (Felipe, OK da Helena) → criativos (Íris, Tiago, Lia, Carol) → compliance (Marta, com veto) → campanhas em rascunho (Bruna, André) → parecer da Helena → **dono aprova e liga a verba** → dados diários (Sofia) → otimização → relatório ao cliente (Rita, o dono envia). Victor (CRO) e Igor (leads) cuidam da página e do que acontece depois do clique.
+
+### Para usar num cliente
+1. Repositório do cliente com um `CLAUDE.md` (marca, produto, oferta, público, o que nunca prometer) e `context/marca/` com o logo oficial.
+2. Peça à Rita o briefing (`cliente/briefing.md`); o resto do fluxo parte dele.
+3. Métricas: Windsor.ai ou Supermetrics conectados ao Claude, usados só para leitura.
+
+### Quem é quem
+
+**A CMO (Helena) é a master da agência:** todos respondem a ela; só o veto de compliance da Marta ela não derruba.
+
+| Agente | Modelo | Responde a | Função |
+|---|---|---|---|
+| **Helena Duarte** · CMO e master · `maileads-cmo-helena` | opus | dono | a estratégia de cada cliente: meta (CPL, CPA ou ROAS), aprovação do plano de mídia e da verba proposta, leitura do relatório da Sofia, decisões de corte e escala e o parecer final antes de uma campanha ir ao dono |
+| **Rita Campos** · Gerente de contas · `maileads-atendimento-rita` | haiku | Helena | o briefing do cliente (produto, oferta, público, meta, verba disponível, o que nunca prometer), a pauta das reuniões e o rascunho do relatório para o cliente |
+| **Felipe Moura** · Estrategista de performance · `maileads-planejamento-felipe` | haiku | Helena | montar o plano de mídia: funil (topo, meio, fundo), canais, públicos, divisão da verba proposta por canal e etapa, metas por etapa e calendário de testes |
+| **Bruna Lopes** · Gestora de tráfego Meta Ads · `maileads-meta-bruna` | haiku | Helena | estruturar campanhas no Facebook e Instagram (campanha, conjunto, anúncio), públicos, posicionamentos, testes A/B e otimização diária, sempre em rascunho ou pausado |
+| **André Viana** · Gestor de tráfego Google Ads · `maileads-google-andre` | haiku | Helena | campanhas de Pesquisa, Performance Max, Display e YouTube: palavras-chave, correspondências, negativas, anúncios responsivos, extensões e otimização, sempre em rascunho ou pausado |
+| **Íris Arruda** · Estrategista criativa · `maileads-criativo-iris` | haiku | Helena | definir ângulos, ganchos e formatos de anúncio, montar a matriz de testes de criativo e ler quais criativos estão vencendo e por quê, ligando os números da Sofia ao briefing do Tiago e da Lia |
+| **Tiago Freire** · Copywriter · `maileads-copy-tiago` | haiku | Íris | escrever textos de anúncio (Meta e Google, dentro dos limites de caracteres), títulos e corpo de landing page e e-mails, a partir do briefing da Íris e no tom do cliente |
+| **Lia Pinheiro** · Designer e vídeo · `maileads-design-lia` | haiku | Íris | produzir artes de anúncio (1080x1080, 1080x1350, 1080x1920) e roteiros de vídeo curto com gancho nos 3 primeiros segundos, no visual do cliente e com o logo oficial |
+| **Carol Martins** · Social pago e ponte com a MaiSocial · `maileads-socialpago-carol` | haiku | Helena | transformar posts orgânicos que já performaram (MaiSocial ou do cliente) em anúncios, montar públicos de remarketing de engajamento e pedir conteúdo à MaiSocial |
+| **Victor Hugo** · Analista de CRO e landing page · `maileads-cro-victor` | haiku | Helena | revisar landing pages e formulários quanto à conversão (clareza da oferta, velocidade, celular, campos, prova, CTA) e propor um teste A/B por vez |
+| **Sofia Reis** · Analista de dados · `maileads-dados-sofia` | haiku | Helena | conferir o rastreamento (pixel, API de conversões, GA4, UTMs), coletar os números do dia e da semana de cada canal e montar o painel e o relatório. Fonte de verdade dos números |
+| **Igor Santana** · Automação e CRM de leads · `maileads-leads-igor` | haiku | Helena | definir como o lead é qualificado e entregue ao cliente (formulário, CRM, planilha), o tempo de resposta e as sequências de e-mail e WhatsApp em rascunho |
+| **Marta Lins** · Revisora de compliance de anúncios · `maileads-compliance-marta` | haiku | Helena (com veto próprio) | revisar todo texto, criativo e página antes de ir ao ar: políticas de anúncio do Meta e do Google, categorias especiais (crédito, emprego, moradia, saúde), promessas proibidas, LGPD e direitos de imagem |
+
+Modelos: **opus** só na CMO, que decide estratégia e verba proposta; **haiku** no resto, que entrega rascunhos revisados por ela e pela Marta. Para trocar, mude a linha `model:` do agente.
 
 ## Regras que valem para todos
 

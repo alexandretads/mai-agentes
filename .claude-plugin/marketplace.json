@@ -4,7 +4,7 @@
     "name": "alexandretads"
   },
   "metadata": {
-    "description": "Empresas de agentes Mai para o Claude Code: MaiDev (produto novo), MaiEngMan (manutenção), MaiSocial (agência de social media no automático) e a Diretoria (CTO + PMO).",
+    "description": "Empresas de agentes Mai para o Claude Code: MaiDev (produto novo), MaiEngMan (manutenção), Diretoria (CTO + PMO), MaiSocial (social media) e MaiLeads (tráfego pago).",
     "version": "1.1.0"
   },
   "plugins": [
@@ -27,6 +27,11 @@
       "name": "maisocial",
       "source": "./plugins/maisocial",
       "description": "MaiSocial: agência de social media no automático — estratégia, caça de virais do nicho, roteiro, texto, imagens, Reels, compliance, revisão do arquivo final, aprovação só pelo Telegram, publicação, comunidade, growth e dados."
+    },
+    {
+      "name": "maileads",
+      "source": "./plugins/maileads",
+      "description": "MaiLeads: agência de tráfego pago e marketing digital — CMO, atendimento, planejamento, gestores de Meta Ads e Google Ads, criativo, copy, design e vídeo, social pago, CRO, dados, leads e compliance de anúncios."
     }
   ]
 }
