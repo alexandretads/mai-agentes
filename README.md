@@ -101,22 +101,27 @@ Status de cada peça: `pauta → texto → compliance → arte ou vídeo pronto 
 2. Bot do Telegram: skill `aprovacao-telegram` (o script está em `plugins/maisocial/scripts/pedir_aprovacao.py`, só biblioteca padrão do Python; o token fica só no seu computador).
 3. Duas rotinas: uma na nuvem às 4h (pauta) e uma tarefa no computador às 6h30 (produção, aprovação e publicação). Os passos de cada uma estão na tabela acima e na skill `fluxo-diario`.
 
-### Quem é quem
-| Pessoa | Cargo | Modelo | Agente | Quando chamar |
-|---|---|---|---|---|
-| Zeca | CMO | opus | `maisocial-cmo-zeca` | a estratégia da semana e do dia: meta de aquisição, pilares, mix de formatos, sequência de alcance, leitura do relatório do Rafa e decisões de marca e ROI. Não produz peça nem publica. |
-| Duda | Coordenadora de produção | sonnet | `maisocial-coord-duda` | transformar a prioridade do Zeca na Fila de peças do dia (quem faz, formato, horário), conferir cada etapa e garantir que só peça pronta e revisada chegue à Bia. Não publica. |
-| Nina Castro | Caçadora de virais | sonnet | `maisocial-virais-nina` | encontrar os vídeos que mais viralizaram no nicho do cliente nos últimos 7 dias (Reels, TikTok, Shorts) e os áudios em alta, explicar por que funcionaram e entregar ideias adaptadas, em pesquisa/virais/. |
-| Lara Mendes | Roteirista de vídeo | sonnet | `maisocial-roteiro-lara` | escrever o roteiro de Reels de 15 a 45 s a partir de uma ideia ou de um viral da Nina: gancho nos 3 primeiros segundos, loop de história, texto na tela, narração, sons e CTA, com tempo por cena. |
-| Pedro Sales | Copywriter | sonnet | `maisocial-copy-pedro` | escrever legendas do Feed, carrossel tela a tela, textos de Stories (com enquete ou caixa de pergunta), CTAs e hashtags, no tom do cliente e dentro do compliance. |
-| Léo Duarte | Designer de imagens | sonnet | `maisocial-design-leo` | produzir as imagens finais: carrosséis (1080x1350), posts estáticos, Stories (1080x1920) e capas de Reels, no visual do cliente e com o logo oficial, exportando PNG em conteudo/. |
-| Theo Vasconcelos | Editor de vídeo | sonnet | `maisocial-video-theo` | montar o Reels final a partir do roteiro da Lara: animação ou gravação de tela, narração com a voz autorizada, legenda queimada e efeitos sonoros, exportando MP4 1080x1920 em conteudo/. |
-| Dona Benta | Compliance | opus | `maisocial-compliance-benta` | revisar todo texto e roteiro antes da produção: claims proibidos, disclaimers, LGPD, direitos de imagem, voz e música. Tem veto final. |
-| Vera Lúcia | Revisora do arquivo final | sonnet | `maisocial-qualidade-vera` | conferir cada arquivo final (PNG ou MP4) antes de ir ao Telegram: tamanho, logo oficial, texto sem erro, legenda e CTA certos, primeiro segundo, som e compliance. Devolve com o ajuste exato ou libera para a Bia. |
-| Bia | Publicação e aprovação | sonnet | `maisocial-publicacao-bia` | mandar cada arquivo final revisado ao Telegram do dono (um pedido por peça), esperar sem prazo e, com APROVADO, agendar ou publicar pelo caminho do cliente, registrando tudo. |
-| Mel | Comunidade | haiku | `maisocial-comunidade-mel` | ler comentários, DMs e menções do dia (só leitura), rascunhar as respostas num arquivo único para o dono aprovar e avisar a Duda sobre crise ou reclamação. |
-| Gabi Nogueira | Growth | sonnet | `maisocial-growth-gabi` | melhorar o caminho seguidor → clique → cadastro: link e bio, palavra-chave de DM automática, iscas, parcerias e um teste mensurável por semana, em growth/. |
-| Rafa | Dados | haiku | `maisocial-dados-rafa` | coletar as métricas do dia e da semana (alcance, não seguidores, salvamentos, compartilhamentos, cliques no link, cadastros) e medir cada peça 48 h depois. Fonte de verdade dos números. |
+### Quem é quem: modelo, skills, ferramentas e função
+
+**O CMO (Zeca) é o master da agência:** todos respondem a ele, direto ou pela Duda; ele tem a palavra final dentro da agência, abaixo só do dono. Única exceção: o veto de compliance da Dona Benta, que nem o Zeca derruba.
+
+| Agente | Modelo | Responde a | Skills | Ferramentas e conexões (MCP) | Função |
+|---|---|---|---|---|---|
+| **Zeca** · CMO (master) · `maisocial-cmo-zeca` | opus | dono | `fluxo-diario`, `alcance-e-retencao`, `relatorio-semanal`; do usuário, se houver: `cmo`, `positioning-angles`, `competitive-intel` | WebSearch, WebFetch; Supermetrics ou Windsor.ai (métricas de anúncios, se conectados) | estratégia da semana, prioridade do dia, sequência de alcance, decisões de marca e ROI; palavra final dentro da agência |
+| **Duda** · Coordenadora · `maisocial-coord-duda` | sonnet | Zeca | `fluxo-diario`, `alcance-e-retencao`, `compliance-financeiro` | leitura e escrita de arquivos | monta a Fila de peças, distribui, confere cada etapa, decide o tático |
+| **Nina** · Caçadora de virais · `maisocial-virais-nina` | sonnet | Duda | `alcance-e-retencao` | Claude in Chrome (Instagram, TikTok e Shorts logados, só leitura), WebSearch, WebFetch | top 5 virais do nicho, por que funcionaram, 3 ideias adaptadas e 3 áudios em alta por dia |
+| **Lara** · Roteirista de vídeo · `maisocial-roteiro-lara` | sonnet | Duda | `alcance-e-retencao`, `compliance-financeiro` | leitura e escrita de arquivos | roteiro de Reels cena a cena: gancho, loop de história, texto na tela, narração, sons, CTA |
+| **Pedro** · Copywriter · `maisocial-copy-pedro` | sonnet | Duda | `alcance-e-retencao`, `compliance-financeiro`; do usuário, se houver: `copywriting`, `social-content` | leitura e escrita de arquivos | Stories, carrossel tela a tela, legendas, CTAs e hashtags |
+| **Léo** · Designer de imagens · `maisocial-design-leo` | sonnet | Duda | `alcance-e-retencao`; do usuário, se houver: `image-gen`, `canva:*` | Chrome ou Edge sem tela (HTML → PNG); Canva MCP e Higgsfield (opcionais) | PNG finais: carrossel, post, Stories e capa de Reels, com o logo oficial |
+| **Theo** · Editor de vídeo · `maisocial-video-theo` | sonnet | Duda | `alcance-e-retencao`; do usuário, se houver: `remotion-best-practices` | Remotion, ffmpeg; WanGP MCP (voz Qwen3 e vídeo Wan, locais); API do Openverse (sons com licença) | MP4 final 1080x1920: animação, voz autorizada, legenda queimada e efeitos sonoros |
+| **Dona Benta** · Compliance · `maisocial-compliance-benta` | opus | Zeca (com veto próprio) | `compliance-financeiro` | leitura e escrita de arquivos | parecer por peça antes da produção; veto final |
+| **Vera** · Revisora do arquivo final · `maisocial-qualidade-vera` | sonnet | Duda | `fluxo-diario`, `alcance-e-retencao`, `compliance-financeiro` | leitura de imagem, ffprobe | confere cada PNG e MP4 (tamanho, logo, texto, CTA, som) antes do Telegram |
+| **Bia** · Publicação e aprovação · `maisocial-publicacao-bia` | sonnet | Duda | `aprovacao-telegram`, `fluxo-diario` | bot do Telegram (`pedir_aprovacao.py`); Claude in Chrome (Meta Business Suite); adb + emulador Android (Stories com enquete e Reels com música) | manda o arquivo final ao dono, espera sem prazo e publica ou agenda o que foi aprovado |
+| **Mel** · Comunidade · `maisocial-comunidade-mel` | haiku | Duda | `compliance-financeiro` | MCP do Instagram só leitura (`read_all_comments`) | lê comentários e DMs, escreve as respostas num arquivo final, avisa crise |
+| **Gabi** · Growth · `maisocial-growth-gabi` | sonnet | Zeca | `relatorio-semanal`; do usuário, se houver: `analytics-tracking`, `ab-test-setup`, `lead-magnet` | WebSearch, WebFetch; robô de DM por palavra-chave (se o cliente tiver) | funil seguidor → clique → cadastro e um teste mensurável por semana |
+| **Rafa** · Dados · `maisocial-dados-rafa` | haiku | Zeca | `relatorio-semanal` | MCP do Instagram só leitura (`get_account_insights`, `get_media_insights`); Supermetrics ou Windsor.ai (opcionais) | métricas do dia, peça a peça (48 h) e relatório de sexta |
+
+Modelos: **opus** onde o erro custa caro (estratégia e compliance), **haiku** no que é coleta e triagem, **sonnet** no resto. Para trocar, mude a linha `model:` do agente.
 
 ## Regras que valem para todos
 
